@@ -7,6 +7,7 @@ import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.core import callback
 from homeassistant.data_entry_flow import section
+from homeassistant.helpers import entity_registry as er
 from homeassistant.helpers import selector
 
 from .const import (
@@ -79,13 +80,19 @@ class ApplianceCombinerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
         if user_input is not None:
             data = _flatten(user_input)
             name = str(data.pop(CONF_NAME, "")).strip()
-            await self.async_set_unique_id(data[CONF_POWER_SWITCH])
-            self._abort_if_unique_id_configured()
-            if self.hass.states.get(data[CONF_POWER_SWITCH]) is None:
+            switch = data[CONF_POWER_SWITCH]
+            state = self.hass.states.get(switch)
+            # Registered counts too: right after a restart a Zigbee or MQTT
+            # switch can exist before its first state arrives.
+            if state is None and er.async_get(self.hass).async_get(switch) is None:
                 errors["base"] = "switch_missing"
             else:
-                state = self.hass.states.get(data[CONF_POWER_SWITCH])
-                return self.async_create_entry(title=name or state.name, data=data)
+                # Claim the switch only once it checks out, and never let an
+                # earlier unfinished form block this one.
+                await self.async_set_unique_id(switch, raise_on_progress=False)
+                self._abort_if_unique_id_configured()
+                fallback = state.name if state else switch.split(".", 1)[1].replace("_", " ").title()
+                return self.async_create_entry(title=name or fallback, data=data)
         return self.async_show_form(step_id="user", data_schema=_schema(_flatten(user_input or {}), True),
                                     errors=errors)
 

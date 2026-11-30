@@ -204,3 +204,18 @@ async def test_a_hand_hidden_entity_stays_hidden(hass, devices):
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert registry.async_get(POWER).hidden_by == er.RegistryEntryHider.USER
+
+
+async def test_a_switch_that_has_not_loaded_yet_and_a_failed_attempt_do_not_block_setup(hass, devices):
+    er.async_get(hass).async_get_or_create("switch", "demo", "late", suggested_object_id="late_plug")
+    form = {"name": "Late", "power": {"power_switch": "switch.missing"}, "remote": {}, "timer": {}}
+    first = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    first = await hass.config_entries.flow.async_configure(first["flow_id"], form)
+    assert first["errors"] == {"base": "switch_missing"}
+    # The first form is left open; a new attempt with a registered-but-not-loaded switch works.
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {**form, "power": {"power_switch": "switch.late_plug"}})
+    assert result["type"] is FlowResultType.CREATE_ENTRY
+    assert result["title"] == "Late"
+    await hass.async_block_till_done()
