@@ -1,0 +1,12 @@
+{
+  "domain": "appliance_combiner",
+  "name": "Appliance Combiner",
+  "codeowners": ["@vibribbonee"],
+  "config_flow": true,
+  "documentation": "https://github.com/vibribbonee/ha-appliance-combiner#readme",
+  "integration_type": "helper",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/vibribbonee/ha-appliance-combiner/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

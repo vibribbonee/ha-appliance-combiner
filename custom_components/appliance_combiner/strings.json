@@ -1,0 +1,132 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Combine an appliance",
+        "description": "Make one device from a power switch, its power reading, infrared remote commands and an off timer.",
+        "data": {
+          "name": "Name"
+        },
+        "sections": {
+          "power": {
+            "name": "Power",
+            "data": {
+              "power_switch": "Power switch",
+              "power_sensor": "Power sensor (optional)",
+              "running_watts": "Running above",
+              "temperature_sensor": "Room temperature (optional)"
+            },
+            "data_description": {
+              "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
+              "power_sensor": "Its power reading. Shows whether the appliance is actually running, also when it was started with its own remote. Hidden too.",
+              "running_watts": "Below this it counts as idle or on standby.",
+              "temperature_sensor": "Shown on the appliance's card."
+            }
+          },
+          "remote": {
+            "name": "Remote control",
+            "data": {
+              "remote": "Remote (optional)",
+              "remote_device": "Device name in the remote",
+              "on_command": "Turn on command",
+              "off_command": "Turn off command",
+              "cool_command": "Cool command",
+              "heat_command": "Heat command",
+              "fan_command": "Fan command",
+              "dry_command": "Dry command",
+              "auto_command": "Auto command",
+              "extra_commands": "Extra buttons",
+              "power_on_delay": "Wait after powering on",
+              "power_off_delay": "Wait before cutting power"
+            },
+            "data_description": {
+              "remote": "An infrared remote that has learned this appliance's commands, such as a Broadlink.",
+              "remote_device": "The name the commands were learned under.",
+              "on_command": "Sent after the power is switched on.",
+              "off_command": "Sent before the power is switched off.",
+              "extra_commands": "Other learned commands to offer as buttons, separated by commas (for example swing, timer).",
+              "power_on_delay": "Time the appliance needs before it hears the remote.",
+              "power_off_delay": "Time to stop properly (fans, compressor) after the off command."
+            },
+            "description": "With mode commands the appliance becomes a climate entity (Off, Cool, Fan…); without, a switch."
+          },
+          "timer": {
+            "name": "Off timer",
+            "data": {
+              "auto_off_minutes": "Turn off after"
+            },
+            "data_description": {
+              "auto_off_minutes": "0 is never. Counts from each start; changing it while on starts a fresh countdown. Also adjustable from the device page."
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "switch_missing": "That switch does not exist."
+    },
+    "abort": {
+      "already_configured": "This switch is already part of an appliance."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Appliance settings",
+        "sections": {
+          "power": {
+            "name": "Power",
+            "data": {
+              "power_switch": "Power switch",
+              "power_sensor": "Power sensor (optional)",
+              "running_watts": "Running above",
+              "temperature_sensor": "Room temperature (optional)"
+            },
+            "data_description": {
+              "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
+              "power_sensor": "Its power reading. Shows whether the appliance is actually running, also when it was started with its own remote. Hidden too.",
+              "running_watts": "Below this it counts as idle or on standby.",
+              "temperature_sensor": "Shown on the appliance's card."
+            }
+          },
+          "remote": {
+            "name": "Remote control",
+            "data": {
+              "remote": "Remote (optional)",
+              "remote_device": "Device name in the remote",
+              "on_command": "Turn on command",
+              "off_command": "Turn off command",
+              "cool_command": "Cool command",
+              "heat_command": "Heat command",
+              "fan_command": "Fan command",
+              "dry_command": "Dry command",
+              "auto_command": "Auto command",
+              "extra_commands": "Extra buttons",
+              "power_on_delay": "Wait after powering on",
+              "power_off_delay": "Wait before cutting power"
+            },
+            "data_description": {
+              "remote": "An infrared remote that has learned this appliance's commands, such as a Broadlink.",
+              "remote_device": "The name the commands were learned under.",
+              "on_command": "Sent after the power is switched on.",
+              "off_command": "Sent before the power is switched off.",
+              "extra_commands": "Other learned commands to offer as buttons, separated by commas (for example swing, timer).",
+              "power_on_delay": "Time the appliance needs before it hears the remote.",
+              "power_off_delay": "Time to stop properly (fans, compressor) after the off command."
+            },
+            "description": "With mode commands the appliance becomes a climate entity (Off, Cool, Fan…); without, a switch."
+          },
+          "timer": {
+            "name": "Off timer",
+            "data": {
+              "auto_off_minutes": "Turn off after"
+            },
+            "data_description": {
+              "auto_off_minutes": "0 is never. Counts from each start; changing it while on starts a fresh countdown. Also adjustable from the device page."
+            }
+          }
+        }
+      }
+    }
+  }
+}
