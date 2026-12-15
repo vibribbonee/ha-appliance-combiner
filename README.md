@@ -1,6 +1,10 @@
+<img src="custom_components/appliance_combiner/brand/icon.png" alt="" width="64" height="64" align="right">
+
 # Appliance Combiner
 
 Turn the parts of a "dumb" appliance into one proper device: the smart plug that powers it, its power reading, the infrared commands a remote has learned for it, and an off timer. Made for things like a portable air conditioner, a heater or a fan.
+
+[![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-appliance-combiner&category=integration)
 
 ## What you get
 
@@ -12,11 +16,15 @@ Turn the parts of a "dumb" appliance into one proper device: the smart plug that
 
 ## Setup
 
-1. Install through the Home Assistant Marketplace (custom repository `vibribbonee/ha-appliance-combiner`, category Integration) and restart Home Assistant.
+1. Install with the button above (or add the custom repository in the Marketplace, category Integration) and restart Home Assistant.
 2. Add **Appliance Combiner** under **Settings → Devices & services** (it is a helper). Choose the power switch and, if you have them, its power sensor, a room temperature sensor, and a remote with learned commands (the device name and command names as you learned them).
 3. Change anything later with **Configure**; the timer duration is also on the device page.
 
 Commands are sent with Home Assistant's `remote.send_command`, so any remote integration that has learned the commands works (for example Broadlink).
+
+## Contributing
+
+Pull requests are welcome. Describe the change and how you tested it.
 
 ## License
 
