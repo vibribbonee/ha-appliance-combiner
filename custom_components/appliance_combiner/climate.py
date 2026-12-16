@@ -26,7 +26,6 @@ async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_e
 
 class ApplianceClimate(ApplianceEntity, ClimateEntity):
     _attr_name = None
-    _attr_temperature_unit = UnitOfTemperature.CELSIUS
     _attr_supported_features = ClimateEntityFeature.TURN_ON | ClimateEntityFeature.TURN_OFF
     _enable_turn_on_off_backwards_compatibility = False
 
@@ -53,9 +52,29 @@ class ApplianceClimate(ApplianceEntity, ClimateEntity):
             return None
         return _ACTIONS.get(self.hvac_mode, HVACAction.FAN) if running else HVACAction.IDLE
 
-    @property
-    def current_temperature(self) -> float | None:
-        return self.appliance.temperature
+    def _sensor_unit(self) -> str:
+        # The room sensor's own unit, so a Fahrenheit sensor isn't read as Celsius.
+        state = self.hass.states.get(self.appliance.temperature_sensor or "") if self.hass else None
+        unit = state.attributes.get("unit_of_measurement") if state else None
+        return UnitOfTemperature.FAHRENHEIT if unit == UnitOfTemperature.FAHRENHEIT else UnitOfTemperature.CELSIUS
+
+    if hasattr(ClimateEntity, "native_current_temperature"):
+        # Home Assistant 2026.11 and later
+        @property
+        def native_temperature_unit(self) -> str:
+            return self._sensor_unit()
+
+        @property
+        def native_current_temperature(self) -> float | None:
+            return self.appliance.temperature
+    else:
+        @property
+        def temperature_unit(self) -> str:
+            return self._sensor_unit()
+
+        @property
+        def current_temperature(self) -> float | None:
+            return self.appliance.temperature
 
     @property
     def extra_state_attributes(self) -> dict:
