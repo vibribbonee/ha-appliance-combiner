@@ -128,5 +128,18 @@
         }
       }
     }
-  }
+  },
+  "services": {
+    "turn_off_in": {
+      "name": "Turn off in",
+      "description": "Turn the appliance off after this many minutes, once. 0 cancels. The Auto off after setting is not changed.",
+      "fields": {
+        "minutes": {
+          "name": "Minutes",
+          "description": "Minutes from now; 0 cancels the timer."
+        }
+      }
+    }
+  },
+  "exceptions": {}
 }

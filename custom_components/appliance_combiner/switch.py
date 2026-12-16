@@ -6,12 +6,13 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .entity import ApplianceEntity
+from .entity import ApplianceEntity, register_turn_off_in
 
 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     if not entry.runtime_data.modes:
         async_add_entities([ApplianceSwitch(entry.runtime_data)])
+        register_turn_off_in()
 
 
 class ApplianceSwitch(ApplianceEntity, SwitchEntity):

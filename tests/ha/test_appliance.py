@@ -219,3 +219,25 @@ async def test_a_switch_that_has_not_loaded_yet_and_a_failed_attempt_do_not_bloc
     assert result["type"] is FlowResultType.CREATE_ENTRY
     assert result["title"] == "Late"
     await hass.async_block_till_done()
+
+
+async def test_turn_off_in_is_a_one_off_that_keeps_the_setting(hass, devices, freezer):
+    await _setup(hass)
+    hass.states.async_set(PLUG, "on")
+    await hass.async_block_till_done()
+    assert hass.states.get("sensor.cooler_turns_off_at").state == "unknown", "no standing timer set"
+
+    await hass.services.async_call(DOMAIN, "turn_off_in", {"entity_id": CLIMATE, "minutes": 20}, blocking=True)
+    deadline = dt_util.parse_datetime(hass.states.get("sensor.cooler_turns_off_at").state)
+    assert abs((deadline - dt_util.utcnow()).total_seconds() - 1200) < 5
+    assert hass.states.get("number.cooler_auto_off_after").state == "0", "the standing setting is untouched"
+
+    await hass.services.async_call(DOMAIN, "turn_off_in", {"entity_id": CLIMATE, "minutes": 0}, blocking=True)
+    assert hass.states.get("sensor.cooler_turns_off_at").state == "unknown", "0 cancels"
+
+    await hass.services.async_call(DOMAIN, "turn_off_in", {"entity_id": CLIMATE, "minutes": 5}, blocking=True)
+    devices.clear()
+    freezer.tick(timedelta(minutes=6))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert devices == [("ir", "cooler", "off"), ("plug", "turn_off")]

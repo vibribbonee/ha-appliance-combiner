@@ -12,6 +12,7 @@ Turn the parts of a "dumb" appliance into one proper device: the smart plug that
 - **Running or idle** from the power reading, so it also knows when the appliance was started with its own remote.
 - **Buttons** for other learned commands, such as swing or the appliance's own timer.
 - **An off timer.** *Auto off after* (minutes) and *Turns off at*. The countdown starts each time the appliance is switched on; changing the duration while it runs starts a fresh countdown. A restart or a plug reconnecting never extends it, and if Home Assistant was down past the deadline, the appliance is turned off when it starts.
+- **Turn off in…** The `appliance_combiner.turn_off_in` action turns it off once after a number of minutes (0 cancels), without changing *Auto off after*. Handy for voice: "turn the AC off in 45 minutes".
 - **Tidy entity lists.** The plug and power sensor are hidden once they are part of the appliance, and shown again if you remove it or swap parts. Entities you hid yourself stay hidden.
 
 ## Setup

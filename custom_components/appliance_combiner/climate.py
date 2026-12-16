@@ -1,13 +1,18 @@
 """The appliance as a climate entity, when it has IR mode commands."""
 from __future__ import annotations
 
-from homeassistant.components.climate import ClimateEntity, ClimateEntityFeature, HVACAction, HVACMode
+from homeassistant.components.climate import (
+    ClimateEntity,
+    ClimateEntityFeature,
+    HVACAction,
+    HVACMode,
+)
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import UnitOfTemperature
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
-from .entity import ApplianceEntity
+from .entity import ApplianceEntity, register_turn_off_in
 
 _ACTIONS = {"cool": HVACAction.COOLING, "heat": HVACAction.HEATING, "fan_only": HVACAction.FAN,
             "dry": HVACAction.DRYING}
@@ -16,6 +21,7 @@ _ACTIONS = {"cool": HVACAction.COOLING, "heat": HVACAction.HEATING, "fan_only": 
 async def async_setup_entry(hass: HomeAssistant, entry: ConfigEntry, async_add_entities: AddEntitiesCallback) -> None:
     if entry.runtime_data.modes:
         async_add_entities([ApplianceClimate(entry.runtime_data)])
+        register_turn_off_in()
 
 
 class ApplianceClimate(ApplianceEntity, ClimateEntity):

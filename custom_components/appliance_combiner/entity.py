@@ -1,11 +1,23 @@
 """Shared base for the entities of one appliance."""
 from __future__ import annotations
 
+import voluptuous as vol
+from homeassistant.helpers import config_validation as cv
+from homeassistant.helpers import entity_platform
 from homeassistant.helpers.device_registry import DeviceInfo
 from homeassistant.helpers.entity import Entity
 
 from .appliance import Appliance
 from .const import DOMAIN
+
+
+def register_turn_off_in() -> None:
+    """appliance_combiner.turn_off_in on the appliance's main entity (its climate or switch)."""
+    entity_platform.async_get_current_platform().async_register_entity_service(
+        "turn_off_in",
+        {vol.Required("minutes"): vol.All(cv.positive_int, vol.Range(max=1440))},
+        "async_turn_off_in",
+    )
 
 
 class ApplianceEntity(Entity):
@@ -23,6 +35,9 @@ class ApplianceEntity(Entity):
     @property
     def available(self) -> bool:
         return self.appliance.available
+
+    async def async_turn_off_in(self, minutes: int) -> None:
+        await self.appliance.async_turn_off_in(minutes)
 
     async def async_added_to_hass(self) -> None:
         self.async_on_remove(self.appliance.add_listener(self.async_write_ha_state))

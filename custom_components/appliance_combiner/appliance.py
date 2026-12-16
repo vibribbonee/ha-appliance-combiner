@@ -8,14 +8,28 @@ from datetime import datetime, timedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, HomeAssistant, callback
-from homeassistant.helpers.event import async_track_point_in_utc_time, async_track_state_change_event
+from homeassistant.exceptions import ServiceValidationError
+from homeassistant.helpers.event import (
+    async_track_point_in_utc_time,
+    async_track_state_change_event,
+)
 from homeassistant.helpers.storage import Store
 from homeassistant.util import dt as dt_util
 
 from .const import (
-    CONF_AUTO_OFF_MINUTES, CONF_EXTRA_COMMANDS, CONF_OFF_COMMAND, CONF_ON_COMMAND,
-    CONF_POWER_OFF_DELAY, CONF_POWER_ON_DELAY, CONF_POWER_SENSOR, CONF_POWER_SWITCH,
-    CONF_REMOTE, CONF_REMOTE_DEVICE, CONF_RUNNING_WATTS, CONF_TEMPERATURE_SENSOR, DOMAIN,
+    CONF_AUTO_OFF_MINUTES,
+    CONF_EXTRA_COMMANDS,
+    CONF_OFF_COMMAND,
+    CONF_ON_COMMAND,
+    CONF_POWER_OFF_DELAY,
+    CONF_POWER_ON_DELAY,
+    CONF_POWER_SENSOR,
+    CONF_POWER_SWITCH,
+    CONF_REMOTE,
+    CONF_REMOTE_DEVICE,
+    CONF_RUNNING_WATTS,
+    CONF_TEMPERATURE_SENSOR,
+    DOMAIN,
     MODE_COMMANDS,
 )
 
@@ -157,6 +171,13 @@ class Appliance:
             self._set_deadline(self._from_now())
         await self._async_save()
         self._notify()
+
+    async def async_turn_off_in(self, minutes: int) -> None:
+        """One-off "turn off in N minutes" (0 cancels). The standing Auto off after setting stays as it is."""
+        if not self.powered:
+            raise ServiceValidationError(f"{self.entry.title} is off")
+        minutes = max(0, int(minutes))
+        self._set_deadline(dt_util.utcnow() + timedelta(minutes=minutes) if minutes else None)
 
     def _from_now(self) -> datetime | None:
         if not self.auto_off_minutes:
