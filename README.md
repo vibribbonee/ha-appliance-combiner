@@ -2,30 +2,28 @@
 
 # Appliance Combiner
 
-Turn the parts of a "dumb" appliance into one proper device: the smart plug that powers it, its power reading, the infrared commands a remote has learned for it, and an off timer. Made for things like a portable air conditioner, a heater or a fan.
+Turns a "dumb" appliance into one Home Assistant device: the smart plug that powers it, its power reading, the remote commands learned for it, and an off timer. For things like a portable air conditioner, a heater or a fan.
 
 [![Add to Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=vibribbonee&repository=ha-appliance-combiner&category=integration)
 
+![A portable AC made from a plug, a power sensor and a learned remote](docs/portable-ac.jpg)
+
 ## What you get
 
-- **One main entity.** With mode commands (cool, heat, fan, dry, auto) it is a climate entity: pick Off, Cool or Fan on any thermostat card. Turning it on switches the plug, waits a moment, then sends the remote's on and mode commands. Turning it off sends the off command first, then cuts the power. Without mode commands it is a switch.
-- **Running or idle** from the power reading, so it also knows when the appliance was started with its own remote.
-- **Buttons** for other learned commands, such as swing or the appliance's own timer.
-- **An off timer.** *Auto off after* (minutes) and *Turns off at*. The countdown starts each time the appliance is switched on; changing the duration while it runs starts a fresh countdown. A restart or a plug reconnecting never extends it, and if Home Assistant was down past the deadline, the appliance is turned off when it starts.
-- **Turn off in…** The `appliance_combiner.turn_off_in` action turns it off once after a number of minutes (0 cancels), without changing *Auto off after*. Handy for voice: "turn the AC off in 45 minutes".
-- **Tidy entity lists.** The plug and power sensor are hidden once they are part of the appliance, and shown again if you remove it or swap parts. Entities you hid yourself stay hidden.
+- **One control.** With mode commands (cool, heat, fan, dry, auto) it's a thermostat; without, a switch. On powers the plug, waits, then sends the remote's commands. Off sends the off command, then cuts the power, even if the remote fails.
+- **Running or idle**, from the power reading, so it notices when someone used the appliance's own remote.
+- **Buttons** for other learned commands, like swing.
+- **Off timer.** *Auto off after* starts counting each time it's switched on. A restart never extends it.
+- **Turn off in…** The `appliance_combiner.turn_off_in` action, for "turn the AC off in 45 minutes".
+- The plug and power sensor are hidden from entity lists while they're part of the appliance.
 
 ## Setup
 
-1. Install with the button above (or add the custom repository in the Marketplace, category Integration) and restart Home Assistant.
-2. Add **Appliance Combiner** under **Settings → Devices & services** (it is a helper). Choose the power switch and, if you have them, its power sensor, a room temperature sensor, and a remote with learned commands (the device name and command names as you learned them).
-3. Change anything later with **Configure**; the timer duration is also on the device page.
+1. Install with the button above and restart Home Assistant.
+2. **Settings → Devices & services → Add integration → Appliance Combiner.** Pick the plug, and if you have them, its power sensor, a temperature sensor and a remote.
+3. Change it later with **Configure**.
 
-Commands are sent with Home Assistant's `remote.send_command`, so any remote integration that has learned the commands works (for example Broadlink).
-
-## Contributing
-
-Pull requests are welcome. Describe the change and how you tested it.
+Any remote that works with `remote.send_command` will do, for example Broadlink. Use the device and command names you learned.
 
 ## License
 

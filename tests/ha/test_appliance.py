@@ -253,3 +253,22 @@ async def test_deleting_the_appliance_drops_its_saved_timer(hass, devices, hass_
     await hass.config_entries.async_remove(entry.entry_id)
     await hass.async_block_till_done()
     assert key not in hass_storage
+
+
+async def test_a_failing_remote_never_keeps_the_appliance_running(hass, devices):
+    """A command that was never learned, or an offline IR blaster."""
+    from homeassistant.exceptions import HomeAssistantError
+    await _setup(hass)
+
+    async def broken(call: ServiceCall):
+        raise HomeAssistantError("command not learned")
+
+    hass.services.async_register("remote", "send_command", broken)
+    with pytest.raises(HomeAssistantError):
+        await hass.services.async_call("climate", "set_hvac_mode", {"entity_id": CLIMATE, "hvac_mode": "cool"},
+                                       blocking=True)
+    assert hass.states.get(PLUG).state == "on"
+    assert hass.states.get(CLIMATE).state == "cool", "shows what is powered, so it can be turned off"
+
+    await hass.services.async_call("climate", "turn_off", {"entity_id": CLIMATE}, blocking=True)
+    assert hass.states.get(PLUG).state == "off", "off still cuts the power"

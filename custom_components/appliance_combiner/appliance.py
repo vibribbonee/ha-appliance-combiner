@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import Event, HomeAssistant, callback
-from homeassistant.exceptions import ServiceValidationError
+from homeassistant.exceptions import HomeAssistantError, ServiceValidationError
 from homeassistant.helpers.event import (
     async_track_point_in_utc_time,
     async_track_state_change_event,
@@ -143,23 +143,34 @@ class Appliance:
     async def async_turn_on(self, mode: str | None = None) -> None:
         async with self._busy:
             mode = mode or self.mode or next(iter(self.modes), None)
-            if not self.powered:
-                await self.hass.services.async_call("switch", "turn_on", {"entity_id": self.switch}, blocking=True)
-                # Give the appliance time to wake before it can hear the remote.
-                await asyncio.sleep(float(self.config.get(CONF_POWER_ON_DELAY, 0) or 0))
-                await self.async_send(str(self.config.get(CONF_ON_COMMAND) or "").strip())
-            if mode and mode in self.modes:
-                await self.async_send(self.modes[mode])
+            failed: HomeAssistantError | None = None
+            try:
+                if not self.powered:
+                    await self.hass.services.async_call("switch", "turn_on", {"entity_id": self.switch},
+                                                        blocking=True)
+                    # Give the appliance time to wake before it can hear the remote.
+                    await asyncio.sleep(float(self.config.get(CONF_POWER_ON_DELAY, 0) or 0))
+                    await self.async_send(str(self.config.get(CONF_ON_COMMAND) or "").strip())
+                if mode and mode in self.modes:
+                    await self.async_send(self.modes[mode])
+            except HomeAssistantError as err:
+                failed = err
             self.mode = mode
             await self._async_save()
         self._notify()
+        if failed:
+            raise HomeAssistantError(f"{self.entry.title}: {failed}") from failed
 
     async def async_turn_off(self) -> None:
         async with self._busy:
             if self.powered:
-                await self.async_send(str(self.config.get(CONF_OFF_COMMAND) or "").strip())
-                # Let it stop (fans, compressor) before cutting the power.
-                await asyncio.sleep(float(self.config.get(CONF_POWER_OFF_DELAY, 0) or 0))
+                try:
+                    await self.async_send(str(self.config.get(CONF_OFF_COMMAND) or "").strip())
+                    # Let it stop (fans, compressor) before cutting the power.
+                    await asyncio.sleep(float(self.config.get(CONF_POWER_OFF_DELAY, 0) or 0))
+                except HomeAssistantError as err:
+                    # Off must always work: cut the power even if the remote failed.
+                    _LOGGER.warning("%s: off command failed (%s), cutting the power", self.entry.title, err)
                 await self.hass.services.async_call("switch", "turn_off", {"entity_id": self.switch}, blocking=True)
         self._notify()
 
