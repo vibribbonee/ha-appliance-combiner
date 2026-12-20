@@ -5,9 +5,10 @@ from homeassistant.config_entries import ConfigEntry
 from homeassistant.const import Platform
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
+from homeassistant.helpers.storage import Store
 
 from .appliance import Appliance
-from .const import CONF_HIDDEN, CONF_POWER_SENSOR, CONF_POWER_SWITCH
+from .const import CONF_HIDDEN, CONF_POWER_SENSOR, CONF_POWER_SWITCH, DOMAIN
 
 PLATFORMS = [Platform.BUTTON, Platform.CLIMATE, Platform.NUMBER, Platform.SENSOR, Platform.SWITCH]
 
@@ -58,7 +59,8 @@ async def async_unload_entry(hass: HomeAssistant, entry: ConfigEntry) -> bool:
 
 
 async def async_remove_entry(hass: HomeAssistant, entry: ConfigEntry) -> None:
-    """Show the parts again when the appliance is deleted."""
+    """Show the parts again when the appliance is deleted, and drop its saved timer."""
+    await Store(hass, 1, f"{DOMAIN}.{entry.entry_id}").async_remove()
     registry = er.async_get(hass)
     for entity_id in entry.data.get(CONF_HIDDEN, []):
         entity = registry.async_get(entity_id)

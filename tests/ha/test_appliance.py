@@ -241,3 +241,15 @@ async def test_turn_off_in_is_a_one_off_that_keeps_the_setting(hass, devices, fr
     async_fire_time_changed(hass)
     await hass.async_block_till_done()
     assert devices == [("ir", "cooler", "off"), ("plug", "turn_off")]
+
+
+async def test_deleting_the_appliance_drops_its_saved_timer(hass, devices, hass_storage):
+    entry = await _setup(hass)
+    await hass.services.async_call("climate", "set_hvac_mode", {"entity_id": CLIMATE, "hvac_mode": "cool"},
+                                   blocking=True)
+    await hass.async_block_till_done()
+    key = f"{DOMAIN}.{entry.entry_id}"
+    assert key in hass_storage
+    await hass.config_entries.async_remove(entry.entry_id)
+    await hass.async_block_till_done()
+    assert key not in hass_storage
