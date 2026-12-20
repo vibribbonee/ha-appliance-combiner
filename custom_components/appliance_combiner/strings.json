@@ -18,7 +18,7 @@
             },
             "data_description": {
               "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
-              "power_sensor": "Its power reading. Shows whether the appliance is actually running, also when it was started with its own remote. Hidden too.",
+              "power_sensor": "Its power reading, so it shows running even when started by its own remote. Hidden too.",
               "running_watts": "Below this it counts as idle or on standby.",
               "temperature_sensor": "Shown on the appliance's card."
             }
@@ -56,7 +56,7 @@
               "auto_off_minutes": "Turn off after"
             },
             "data_description": {
-              "auto_off_minutes": "0 is never. Counts from each start; changing it while on starts a fresh countdown. Also adjustable from the device page."
+              "auto_off_minutes": "0 is never. Counts from each start; also on the device page."
             }
           }
         }
@@ -84,7 +84,7 @@
             },
             "data_description": {
               "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
-              "power_sensor": "Its power reading. Shows whether the appliance is actually running, also when it was started with its own remote. Hidden too.",
+              "power_sensor": "Its power reading, so it shows running even when started by its own remote. Hidden too.",
               "running_watts": "Below this it counts as idle or on standby.",
               "temperature_sensor": "Shown on the appliance's card."
             }
@@ -122,7 +122,7 @@
               "auto_off_minutes": "Turn off after"
             },
             "data_description": {
-              "auto_off_minutes": "0 is never. Counts from each start; changing it while on starts a fresh countdown. Also adjustable from the device page."
+              "auto_off_minutes": "0 is never. Counts from each start; also on the device page."
             }
           }
         }
