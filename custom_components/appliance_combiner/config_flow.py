@@ -89,6 +89,10 @@ class ApplianceCombinerConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
 
     async def async_step_user(self, user_input: dict[str, Any] | None = None):
         errors = {}
+        if user_input is None and not self.hass.states.async_entity_ids("switch") and not any(
+            e.domain == "switch" for e in er.async_get(self.hass).entities.values()
+        ):
+            return self.async_abort(reason="no_switch")
         if user_input is not None:
             data = _flatten(user_input)
             name = str(data.pop(CONF_NAME, "")).strip()

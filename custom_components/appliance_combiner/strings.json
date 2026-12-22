@@ -66,7 +66,8 @@
       "switch_missing": "That switch does not exist."
     },
     "abort": {
-      "already_configured": "This switch is already part of an appliance."
+      "already_configured": "This switch is already part of an appliance.",
+      "no_switch": "Add a smart plug or switch first."
     }
   },
   "options": {

@@ -272,3 +272,8 @@ async def test_a_failing_remote_never_keeps_the_appliance_running(hass, devices)
 
     await hass.services.async_call("climate", "turn_off", {"entity_id": CLIMATE}, blocking=True)
     assert hass.states.get(PLUG).state == "off", "off still cuts the power"
+
+
+async def test_a_house_without_switches_is_told_what_to_add(hass):
+    result = await hass.config_entries.flow.async_init(DOMAIN, context={"source": "user"})
+    assert result["type"] is FlowResultType.ABORT and result["reason"] == "no_switch"
