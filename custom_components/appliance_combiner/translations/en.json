@@ -3,7 +3,7 @@
     "step": {
       "user": {
         "title": "Combine an appliance",
-        "description": "Make one device from a power switch, its power reading, infrared remote commands and an off timer.",
+        "description": "One device from a power plug, its power reading and an IR remote.",
         "data": {
           "name": "Name"
         },
@@ -17,8 +17,8 @@
               "temperature_sensor": "Room temperature (optional)"
             },
             "data_description": {
-              "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
-              "power_sensor": "Its power reading, so it shows running even when started by its own remote. Hidden too.",
+              "power_switch": "The plug or relay that powers it. Hidden after setup.",
+              "power_sensor": "Shows it running even when started by its own remote.",
               "running_watts": "Below this it counts as idle or on standby.",
               "temperature_sensor": "Shown on the appliance's card."
             }
@@ -40,15 +40,15 @@
               "power_off_delay": "Wait before cutting power"
             },
             "data_description": {
-              "remote": "An infrared remote that has learned this appliance's commands, such as a Broadlink.",
+              "remote": "A remote that learned its commands, such as a Broadlink.",
               "remote_device": "The name the commands were learned under.",
               "on_command": "Sent after the power is switched on.",
               "off_command": "Sent before the power is switched off.",
-              "extra_commands": "Other learned commands to offer as buttons, separated by commas (for example swing, timer).",
-              "power_on_delay": "Time the appliance needs before it hears the remote.",
-              "power_off_delay": "Time to stop properly (fans, compressor) after the off command."
+              "extra_commands": "Comma-separated, for example swing, timer.",
+              "power_on_delay": "Time before it hears the remote.",
+              "power_off_delay": "Time to stop after the off command."
             },
-            "description": "With mode commands the appliance becomes a climate entity (Off, Cool, Fan…); without, a switch."
+            "description": "With mode commands it becomes a climate device; without, a switch."
           },
           "timer": {
             "name": "Off timer",
@@ -83,8 +83,8 @@
               "temperature_sensor": "Room temperature (optional)"
             },
             "data_description": {
-              "power_switch": "The smart plug or relay that powers the appliance. It is hidden once it is part of the appliance.",
-              "power_sensor": "Its power reading, so it shows running even when started by its own remote. Hidden too.",
+              "power_switch": "The plug or relay that powers it. Hidden after setup.",
+              "power_sensor": "Shows it running even when started by its own remote.",
               "running_watts": "Below this it counts as idle or on standby.",
               "temperature_sensor": "Shown on the appliance's card."
             }
@@ -106,15 +106,15 @@
               "power_off_delay": "Wait before cutting power"
             },
             "data_description": {
-              "remote": "An infrared remote that has learned this appliance's commands, such as a Broadlink.",
+              "remote": "A remote that learned its commands, such as a Broadlink.",
               "remote_device": "The name the commands were learned under.",
               "on_command": "Sent after the power is switched on.",
               "off_command": "Sent before the power is switched off.",
-              "extra_commands": "Other learned commands to offer as buttons, separated by commas (for example swing, timer).",
-              "power_on_delay": "Time the appliance needs before it hears the remote.",
-              "power_off_delay": "Time to stop properly (fans, compressor) after the off command."
+              "extra_commands": "Comma-separated, for example swing, timer.",
+              "power_on_delay": "Time before it hears the remote.",
+              "power_off_delay": "Time to stop after the off command."
             },
-            "description": "With mode commands the appliance becomes a climate entity (Off, Cool, Fan…); without, a switch."
+            "description": "With mode commands it becomes a climate device; without, a switch."
           },
           "timer": {
             "name": "Off timer",
@@ -132,7 +132,7 @@
   "services": {
     "turn_off_in": {
       "name": "Turn off in",
-      "description": "Turn the appliance off after this many minutes, once. 0 cancels. The Auto off after setting is not changed.",
+      "description": "Turn it off after this many minutes, once. 0 cancels.",
       "fields": {
         "minutes": {
           "name": "Minutes",

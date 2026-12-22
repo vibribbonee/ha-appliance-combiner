@@ -1,0 +1,7 @@
+{
+  "services": {
+    "turn_off_in": {
+      "service": "mdi:timer-off-outline"
+    }
+  }
+}
